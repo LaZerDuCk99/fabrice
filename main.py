@@ -23,51 +23,36 @@ def launch_app(role):
     root = tk.Tk()
     root.title("Gestion de Stock Pro")
 
-    menubar = tk.Menu(root)
+    menu_frame = tk.Frame(root, padx=10, pady=10)
+    menu_frame.pack(side="left", fill="y")
 
-    # Fichier
-    fichier_menu = tk.Menu(menubar, tearoff=0)
-    fichier_menu.add_command(label="Déconnexion", command=lambda: (root.destroy(), __import__('login').login_window()))
-    fichier_menu.add_separator()
-    fichier_menu.add_command(label="Quitter", command=root.quit)
-    menubar.add_cascade(label="Fichier", menu=fichier_menu)
+    buttons = [
+        ("Inventaire", inventaire.open_window),
+        ("Entrées", entrees.open_window),
+        ("Sorties", sorties.open_window),
+        ("Techniciens", techniciens.open_window),
+        ("Fournisseurs", fournisseurs.open_window),
+        ("Catégories", categories.open_window),
+        ("Statistiques", stats.open_window),
+    ]
 
-    # Gestion
-    gestion_menu = tk.Menu(menubar, tearoff=0)
-    gestion_menu.add_command(label="Inventaire", command=inventaire.open_window)
-    gestion_menu.add_command(label="Entrées", command=entrees.open_window)
-    gestion_menu.add_command(label="Sorties", command=sorties.open_window)
-    menubar.add_cascade(label="Gestion", menu=gestion_menu)
-
-    # Référentiels
-    ref_menu = tk.Menu(menubar, tearoff=0)
-    ref_menu.add_command(label="Techniciens", command=techniciens.open_window)
-    ref_menu.add_command(label="Fournisseurs", command=fournisseurs.open_window)
-    ref_menu.add_command(label="Catégories", command=categories.open_window)
-    menubar.add_cascade(label="Référentiels", menu=ref_menu)
-
-    # Administration
     if role == "admin":
-        admin_menu = tk.Menu(menubar, tearoff=0)
-        admin_menu.add_command(label="Utilisateurs", command=utilisateurs.open_window)
-        admin_menu.add_command(label="Paramètres", command=parametres.open_window)
-        admin_menu.add_separator()
-        admin_menu.add_command(label="Outils d'administration", command=admin_tools.open_window)
-        menubar.add_cascade(label="Administration", menu=admin_menu)
+        buttons.extend([
+            ("Utilisateurs", utilisateurs.open_window),
+            ("Paramètres", parametres.open_window),
+            ("Outils d'administration", admin_tools.open_window),
+        ])
 
-    # Stats
-    stats_menu = tk.Menu(menubar, tearoff=0)
-    stats_menu.add_command(label="Statistiques", command=stats.open_window)
-    menubar.add_cascade(label="Statistiques", menu=stats_menu)
+    buttons.extend([
+        ("Guide utilisateur", aide.open_window),
+        ("À propos", show_about),
+        ("Déconnexion", lambda: (root.destroy(), __import__('login').login_window())),
+        ("Quitter", root.quit),
+    ])
 
-    # Aide
-    aide_menu = tk.Menu(menubar, tearoff=0)
-    aide_menu.add_command(label="Guide utilisateur", command=aide.open_window)
-    aide_menu.add_separator()
-    aide_menu.add_command(label="À propos", command=show_about)
-    menubar.add_cascade(label="Aide", menu=aide_menu)
+    for text, command in buttons:
+        tk.Button(menu_frame, text=text, command=command, width=25).pack(fill="x", pady=2)
 
-    root.config(menu=menubar)
     root.mainloop()
 
 if __name__ == "__main__":
